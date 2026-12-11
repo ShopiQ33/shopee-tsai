@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#fff3eb">
-<title>雙平台推廣連結轉換器</title>
+<title>蝦皮轉換器</title>
 <style>
 :root {
   --accent: #ee4d2d;
@@ -48,24 +48,6 @@ body {
 }
 h1 { margin: 0 0 7px; font-size: 25px; letter-spacing: .3px; }
 .sub { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
-.platforms {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 9px;
-  padding: 6px; margin: 22px 0 19px; border-radius: 15px;
-  background: #f6f3f0; border: 1px solid #eee8e3;
-}
-.platform-tab {
-  border: 0; border-radius: 11px; padding: 12px 8px;
-  background: transparent; color: #77706b; font-size: 15px; font-weight: 800; cursor: pointer;
-  transition: .2s;
-}
-.platform-tab small { display: block; margin-top: 3px; font-size: 11px; font-weight: 500; }
-.platform-tab.active { color: white; }
-.platform-tab.active[data-platform="shopee"] {
-  background: linear-gradient(135deg,#ff794e,#ee4d2d); box-shadow: 0 5px 13px rgba(238,77,45,.25);
-}
-.platform-tab.active[data-platform="coupang"] {
-  background: linear-gradient(135deg,#5283e8,#2857bb); box-shadow: 0 5px 13px rgba(52,104,212,.25);
-}
 .backend-status {
   display: flex; justify-content: center; align-items: center; gap: 8px;
   margin: 0 0 20px; padding: 10px 12px; border-radius: 10px;
@@ -116,40 +98,6 @@ textarea::placeholder { color: #b5aca6; }
 }
 .result-item { padding: 11px 8px; border-bottom: 1px solid #eee9e5; }
 .result-item:last-child { border-bottom: 0; }
-.manual-card {
-  position: relative; padding: 16px; margin: 11px 0;
-  border: 1px solid #cbdcf8; border-radius: 16px;
-  background: linear-gradient(145deg,#f8fbff 0%,#eef4ff 100%);
-  box-shadow: 0 5px 18px rgba(40,87,187,.07);
-}
-.manual-title {
-  display: flex; align-items: center; gap: 7px;
-  color: #234fa9; font-size: 14px; font-weight: 900; margin-bottom: 9px;
-}
-.manual-steps {
-  color: #53627b; font-size: 12px; line-height: 1.8;
-  margin: 8px 0 12px; padding: 10px 11px;
-  border-radius: 10px; background: rgba(255,255,255,.78);
-}
-.manual-open {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 9px 12px; border-radius: 9px; background: #2857bb;
-  color: #fff; text-decoration: none; font-size: 12px; font-weight: 800;
-}
-.manual-open:hover { filter: brightness(1.08); }
-.manual-input {
-  display: block; width: 100%; margin-top: 10px; padding: 11px 12px;
-  border: 1px solid #d8dfeb; border-radius: 9px; background: #fff;
-  color: #302b28; font: 13px/1.5 inherit; outline: none;
-}
-.manual-input:focus { border-color: #5283e8; box-shadow: 0 0 0 3px rgba(82,131,232,.13); }
-.manual-convert {
-  width: 100%; margin-top: 8px; padding: 10px 12px; border: 0;
-  border-radius: 9px; background: linear-gradient(135deg,#5283e8,#2857bb);
-  color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
-}
-.manual-convert:disabled { opacity: .55; cursor: not-allowed; }
-.manual-status { margin-top: 8px; color: #667085; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
 .result-top { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
 .result-number { color: #817873; font-size: 12px; font-weight: 800; }
 .result-state { font-size: 11px; font-weight: 800; }
@@ -200,20 +148,11 @@ textarea::placeholder { color: #b5aca6; }
 <main class="card">
   <header class="brand">
     <div><img src="avatar.jpg" class="avatar" alt="網站頭像" onerror="this.style.display='none'"></div>
-    <h1>雙平台推廣連結轉換器</h1>
-    <p class="sub">Shopee × Coupang｜一行貼上一個商品網址<br>快速轉換成你的專屬推廣連結</p>
+    <h1>蝦皮轉換器</h1>
+    <p class="sub">一行貼上一個蝦皮商品網址<br>快速轉換成你的專屬推廣連結</p>
   </header>
 
-  <nav class="platforms" aria-label="選擇轉換平台">
-    <button class="platform-tab active" type="button" data-platform="shopee" onclick="switchPlatform('shopee')">
-      🛍️ 蝦皮 Shopee<small>Shopee Affiliate</small>
-    </button>
-    <button class="platform-tab" type="button" data-platform="coupang" onclick="switchPlatform('coupang')">
-      🔵 酷澎 Coupang<small>Coupang Partners</small>
-    </button>
-  </nav>
-
-  <div id="backendStatus" class="backend-status">
+<div id="backendStatus" class="backend-status">
     <span class="status-dot"></span><span id="backendStatusText">⏳ 正在確認伺服器狀態...</span>
   </div>
 
@@ -227,7 +166,7 @@ textarea::placeholder { color: #b5aca6; }
 https://tw.shp.ee/B1LMXc93
 https://shopee.tw/product/789/012"></textarea>
     <div class="actions">
-      <button id="convertBtn" class="main-btn" type="button" onclick="convert()">🚀 立即轉換連結</button>
+      <button id="convertBtn" class="main-btn" type="button" onclick="convert()">🚀 立即轉換蝦皮連結</button>
       <button class="clear-btn" type="button" onclick="clearAll()">🗑️ 清空內容</button>
     </div>
     <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
@@ -239,7 +178,7 @@ https://shopee.tw/product/789/012"></textarea>
       <span class="hint">點擊連結可開啟商品</span>
     </div>
     <div id="resultBox" class="result-list">
-      <div class="placeholder-text">轉換完成的專屬推廣連結會顯示在這裡</div>
+      <div class="placeholder-text">轉換完成的專屬蝦皮推廣連結會顯示在這裡</div>
     </div>
   </section>
 
@@ -252,30 +191,13 @@ https://shopee.tw/product/789/012"></textarea>
 
 <script>
 const BACKEND_URL = "https://shopee-backend-xxgk.onrender.com";
-let currentPlatform = "shopee";
 let isConverting = false;
 
-const platformConfig = {
-  shopee: {
-    endpoint: "/convert",
-    label: "📥 貼上蝦皮商品連結：",
-    placeholder: "請將蝦皮連結貼在這裡...\n例如：\nhttps://tw.shp.ee/B1LMXc93\nhttps://shopee.tw/product/789/012",
-    button: "🚀 立即轉換蝦皮連結",
-    accent: "#ee4d2d",
-    accent2: "#ff784f",
-    soft: "rgba(238,77,45,.12)",
-    shadow: "rgba(238,77,45,.25)"
-  },
-  coupang: {
-    endpoint: "/coupang/convert",
-    label: "📥 貼上酷澎商品連結：",
-    placeholder: "請貼上酷澎網址（每行一個）...\nre2 短網址：自動轉換\ncoupa.ng：先嘗試自動解析，失敗時才提供免費中繼流程",
-    button: "🔵 立即轉換酷澎連結",
-    accent: "#3468d4",
-    accent2: "#5283e8",
-    soft: "rgba(52,104,212,.12)",
-    shadow: "rgba(52,104,212,.25)"
-  }
+const shopeeConfig = {
+  endpoint: "/convert",
+  label: "📥 貼上蝦皮商品連結：",
+  placeholder: "請將蝦皮連結貼在這裡...\n例如：\nhttps://tw.shp.ee/B1LMXc93\nhttps://shopee.tw/product/789/012",
+  button: "🚀 立即轉換蝦皮連結"
 };
 
 function setBackendStatus(message, state = "") {
@@ -290,28 +212,6 @@ function setProgress(done, total) {
   const bar = document.getElementById("progressBar");
   wrap.style.display = total ? "block" : "none";
   bar.style.width = total ? `${Math.round(done / total * 100)}%` : "0%";
-}
-
-function switchPlatform(platform) {
-  if (isConverting || !platformConfig[platform]) return;
-  currentPlatform = platform;
-  const config = platformConfig[platform];
-
-  document.querySelectorAll(".platform-tab").forEach(button => {
-    button.classList.toggle("active", button.dataset.platform === platform);
-  });
-
-  document.documentElement.style.setProperty("--accent", config.accent);
-  document.documentElement.style.setProperty("--accent2", config.accent2);
-  document.documentElement.style.setProperty("--accent-soft", config.soft);
-  document.documentElement.style.setProperty("--accent-shadow", config.shadow);
-
-  document.getElementById("inputLabel").textContent = config.label;
-  document.getElementById("urlInput").placeholder = config.placeholder;
-  document.getElementById("convertBtn").textContent = config.button;
-  document.getElementById("resultBox").innerHTML =
-    '<div class="placeholder-text">轉換完成的專屬推廣連結會顯示在這裡</div>';
-  setProgress(0, 0);
 }
 
 async function wakeBackend() {
@@ -342,32 +242,27 @@ async function wakeBackend() {
   }
 }
 
-function isValidPlatformUrl(rawUrl, platform) {
+function isValidShopeeUrl(rawUrl) {
   try {
     const url = new URL(rawUrl);
     if (!["http:", "https:"].includes(url.protocol)) return false;
     const host = url.hostname.toLowerCase();
-    if (platform === "shopee") {
-      return host.includes("shopee") || host === "shp.ee" || host.endsWith(".shp.ee");
-    }
-    return host.includes("coupang") || host === "coupa.ng" || host.endsWith(".coupa.ng");
+    return host.includes("shopee") || host === "shp.ee" || host.endsWith(".shp.ee");
   } catch {
     return false;
   }
 }
 
-function friendlyError(code, fallback, platform) {
-  const common = {
+function friendlyError(code, fallback) {
+  const messages = {
     INVALID_URL: "商品網址格式不正確，請檢查網址。",
     BACKEND_ERROR: "伺服器發生錯誤，請稍後再試。",
     MISSING_CONFIG: "伺服器設定不完整，請聯絡管理者。",
     INVALID_JSON: "送出的資料格式錯誤。",
     NOT_FOUND: "找不到指定的 API 路徑，請確認後端已部署對應功能。",
     INVALID_RESPONSE: "伺服器回傳資料無法讀取。",
-    EMPTY_RESULT: "伺服器沒有回傳轉換後的連結。",
-    NETWORK_ERROR: "無法連接轉換伺服器，請檢查網路或稍後重試。"
-  };
-  const shopee = {
+    EMPTY_RESULT: "蝦皮 API 沒有產生短連結。",
+    NETWORK_ERROR: "無法連接轉換伺服器，請檢查網路或稍後重試。",
     SHOPEE_TIMEOUT: "蝦皮 API 回應逾時，請稍後再試。",
     SHOPEE_CONNECTION_ERROR: "目前無法連接蝦皮 API。",
     SHOPEE_AUTH_ERROR: "蝦皮 API 認證異常，請聯絡管理者。",
@@ -375,22 +270,12 @@ function friendlyError(code, fallback, platform) {
     SHOPEE_INVALID_RESPONSE: "蝦皮 API 回傳資料格式異常。",
     SHOPEE_EMPTY_RESULT: "蝦皮 API 沒有產生短連結。"
   };
-  const coupang = {
-    COUPANG_TIMEOUT: "酷澎 API 回應逾時，請稍後再試。",
-    COUPANG_CONNECTION_ERROR: "目前無法連接酷澎 API。",
-    COUPANG_AUTH_ERROR: "酷澎 API 認證異常，請檢查後端金鑰設定。",
-    COUPANG_API_ERROR: "酷澎 API 回應異常，請稍後再試。",
-    COUPANG_INVALID_RESPONSE: "酷澎 API 回傳資料格式異常。",
-    COUPANG_EMPTY_RESULT: "酷澎 API 沒有產生推廣連結。"
-  };
-  const messages = { ...common, ...(platform === "shopee" ? shopee : coupang) };
   return messages[code] || fallback || "發生未知錯誤，請稍後再試。";
 }
 
-async function convertSingleUrl(url, platform) {
-  const config = platformConfig[platform];
+async function convertSingleUrl(url) {
   try {
-    const response = await fetch(BACKEND_URL + config.endpoint, {
+    const response = await fetch(BACKEND_URL + shopeeConfig.endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ url })
@@ -401,8 +286,10 @@ async function convertSingleUrl(url, platform) {
       data = await response.json();
     } catch {
       return {
-        success: false, code: "INVALID_RESPONSE",
-        message: "伺服器回傳的資料無法讀取", status: response.status
+        success: false,
+        code: "INVALID_RESPONSE",
+        message: "伺服器回傳的資料無法讀取",
+        status: response.status
       };
     }
 
@@ -411,18 +298,18 @@ async function convertSingleUrl(url, platform) {
       return {
         success: false,
         code,
-        message: friendlyError(code, data.error || data.message, platform),
+        message: friendlyError(code, data.error || data.message),
         requestId: data.request_id,
         status: response.status
       };
     }
 
-    // 兩個平台目前共用 affiliate_url；同時兼容常見短連結欄位名稱。
     const link = data.affiliate_url || data.shortLink || data.shortenUrl || data.shorten_url;
     if (!link) {
       return {
-        success: false, code: "EMPTY_RESULT",
-        message: friendlyError("EMPTY_RESULT", "", platform),
+        success: false,
+        code: "EMPTY_RESULT",
+        message: friendlyError("EMPTY_RESULT", ""),
         requestId: data.request_id
       };
     }
@@ -433,7 +320,7 @@ async function convertSingleUrl(url, platform) {
     return {
       success: false,
       code: "NETWORK_ERROR",
-      message: friendlyError("NETWORK_ERROR", "", platform)
+      message: friendlyError("NETWORK_ERROR", "")
     };
   }
 }
@@ -499,163 +386,29 @@ function addResultItem(resultBox, result, index) {
   resultBox.appendChild(item);
 }
 
-function isCoupaNgUrl(rawUrl) {
-  try {
-    const u = new URL(rawUrl);
-    const host = u.hostname.toLowerCase();
-    return (u.protocol === "https:" || u.protocol === "http:") &&
-      (host === "coupa.ng" || host === "www.coupa.ng");
-  } catch {
-    return false;
-  }
-}
-
-function isTaiwanCoupangProductUrl(rawUrl) {
-  try {
-    const u = new URL(rawUrl);
-    const host = u.hostname.toLowerCase();
-    return (u.protocol === "https:" || u.protocol === "http:") &&
-      (host === "tw.coupang.com" || host === "www.tw.coupang.com") &&
-      u.pathname.startsWith("/products/");
-  } catch {
-    return false;
-  }
-}
-
-function createManualCoupangCard(shortUrl, index, resultBox) {
-  const card = document.createElement("div");
-  card.className = "manual-card";
-
-  const title = document.createElement("div");
-  title.className = "manual-title";
-  title.textContent = `🔁 免費酷澎中繼站｜第 ${index + 1} 筆`;
-
-  const steps = document.createElement("div");
-  steps.className = "manual-steps";
-  steps.textContent = "中繼步驟 1／3：點擊下方按鈕，在新分頁開啟 coupa.ng。\n中繼步驟 2／3：等酷澎商品頁完整載入，複製瀏覽器網址列的台灣商品頁網址。\n中繼步驟 3／3：回到這張中繼卡片貼上網址，按下轉換；系統會使用你的 Coupang Partners API 產生專屬連結。";
-
-  const openLink = document.createElement("a");
-  openLink.className = "manual-open";
-  openLink.href = shortUrl;
-  openLink.target = "_blank";
-  openLink.rel = "noopener noreferrer";
-  openLink.textContent = "① ↗ 開啟酷澎商品（新分頁）";
-
-  const input = document.createElement("input");
-  input.className = "manual-input";
-  input.type = "url";
-  input.placeholder = "② 貼上酷澎商品頁網址（https://www.tw.coupang.com/products/...）";
-  input.autocomplete = "url";
-  input.inputMode = "url";
-
-  const convertButton = document.createElement("button");
-  convertButton.className = "manual-convert";
-  convertButton.type = "button";
-  convertButton.textContent = "③ 確認商品網址並產生連結";
-
-  const status = document.createElement("div");
-  status.className = "manual-status";
-  status.textContent = "等待商品網址｜此中繼流程不需額外購買服務。請勿貼回 coupa.ng 短網址。";
-
-  convertButton.addEventListener("click", async () => {
-    const productUrl = input.value.trim();
-    if (!productUrl) {
-      status.textContent = "請先貼上開啟後的台灣酷澎商品頁網址。";
-      input.focus();
-      return;
-    }
-    if (!isTaiwanCoupangProductUrl(productUrl)) {
-      status.textContent = "網址格式不符。請複製酷澎完成跳轉後，網址列中以 https://www.tw.coupang.com/products/ 開頭的台灣商品頁網址。";
-      input.focus();
-      return;
-    }
-
-    convertButton.disabled = true;
-    convertButton.textContent = "⏳ 正在產生連結...";
-    status.textContent = "正在將商品網址送到轉換伺服器...";
-    try {
-      const ready = await wakeBackend();
-      if (!ready) throw new Error("後端目前無法連線，請稍後再試。");
-
-      const result = await convertSingleUrl(productUrl, "coupang");
-      if (!result.success) {
-        status.textContent = `❌ ${result.message}` +
-          (result.code ? `｜錯誤代碼：${result.code}` : "") +
-          (result.requestId ? `｜診斷編號：${result.requestId}` : "");
-        return;
-      }
-
-      status.textContent = "✓ 中繼完成！已成功產生你的專屬酷澎連結：";
-      const resultLink = document.createElement("a");
-      resultLink.className = "result-link";
-      resultLink.href = result.link;
-      resultLink.target = "_blank";
-      resultLink.rel = "noopener noreferrer";
-      resultLink.textContent = result.link;
-
-      const copyButton = document.createElement("button");
-      copyButton.className = "copy-btn";
-      copyButton.type = "button";
-      copyButton.textContent = "📋 複製推廣連結";
-      copyButton.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(result.link);
-          copyButton.textContent = "✓ 已複製";
-        } catch {
-          window.prompt("請手動複製以下連結：", result.link);
-        }
-      });
-
-      const oldLink = card.querySelector(".manual-result-link");
-      if (oldLink) oldLink.remove();
-      const output = document.createElement("div");
-      output.className = "manual-result-link";
-      output.style.marginTop = "8px";
-      output.append(resultLink, copyButton);
-      card.appendChild(output);
-      setBackendStatus("🟢 coupa.ng 商品已成功轉換成你的推廣連結", "ok");
-    } catch (error) {
-      status.textContent = "❌ " + (error.message || "轉換失敗，請稍後重試。");
-    } finally {
-      convertButton.disabled = false;
-      convertButton.textContent = "③ 重新產生連結";
-    }
-  });
-
-  card.append(title, steps, openLink, input, convertButton, status);
-  resultBox.appendChild(card);
-}
-
 async function convert() {
   if (isConverting) return;
+
   const input = document.getElementById("urlInput").value;
   const button = document.getElementById("convertBtn");
   const resultBox = document.getElementById("resultBox");
-  const platform = currentPlatform;
-
   const lines = input.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-  const validUrls = lines.filter(url => isValidPlatformUrl(url, platform));
+  const validUrls = lines.filter(isValidShopeeUrl);
   const invalidCount = lines.length - validUrls.length;
-  // 所有有效網址（包含 coupa.ng）都先交給後端嘗試自動解析。
-  // 只有 coupa.ng 自動解析失敗時，才退回免費中繼卡片。
-  const autoUrls = validUrls;
-  let manualCount = 0;
 
   if (lines.length === 0) {
-    alert("請先貼上商品網址，每行一個。");
+    alert("請先貼上蝦皮商品網址，每行一個。");
     return;
   }
   if (validUrls.length === 0) {
-    alert(platform === "shopee"
-      ? "沒有找到有效的蝦皮網址，請確認網址包含 shopee 或 shp.ee。"
-      : "沒有找到有效的酷澎網址，請確認網址是 Coupang 或 coupa.ng 網域。");
+    alert("沒有找到有效的蝦皮網址，請確認網址包含 shopee 或 shp.ee。");
     return;
   }
 
   isConverting = true;
   button.disabled = true;
-  document.querySelectorAll(".platform-tab").forEach(tab => tab.disabled = true);
   resultBox.replaceChildren();
+
   const waiting = document.createElement("div");
   waiting.className = "placeholder-text";
   waiting.textContent = "正在連接轉換伺服器，請稍候...";
@@ -681,37 +434,26 @@ async function convert() {
       invalid.className = "result-item";
       const invalidText = document.createElement("div");
       invalidText.className = "error-text";
-      invalidText.textContent = `⚠️ 有 ${invalidCount} 行不是目前所選平台的有效網址，已略過。`;
+      invalidText.textContent = `⚠️ 有 ${invalidCount} 行不是有效的蝦皮網址，已略過。`;
       invalid.appendChild(invalidText);
       resultBox.appendChild(invalid);
     }
 
     const results = [];
-    setProgress(0, autoUrls.length);
-    for (let i = 0; i < autoUrls.length; i++) {
-      const sourceUrl = autoUrls[i];
-      button.textContent = `⏳ 正在自動轉換 ${i + 1}/${autoUrls.length}...`;
-      setBackendStatus(`⏳ 正在自動解析並轉換第 ${i + 1} / ${autoUrls.length} 筆連結...`);
+    setProgress(0, validUrls.length);
 
-      // 不再於前端預先排除 coupa.ng；每一筆都先呼叫後端 /coupang/convert。
-      const result = await convertSingleUrl(sourceUrl, platform);
+    for (let i = 0; i < validUrls.length; i++) {
+      button.textContent = `⏳ 正在轉換 ${i + 1}/${validUrls.length}...`;
+      setBackendStatus(`⏳ 正在轉換第 ${i + 1} / ${validUrls.length} 筆蝦皮連結...`);
+
+      const result = await convertSingleUrl(validUrls[i]);
       if (result.success) {
         successCount++;
-        results.push(result);
-      } else if (platform === "coupang" && isCoupaNgUrl(sourceUrl)) {
-        // 自動解析失敗才顯示免費中繼流程，保留原短網址供使用者手動開啟。
-        manualCount++;
-        createManualCoupangCard(sourceUrl, i, resultBox);
-        console.warn("coupa.ng 自動解析失敗，改用免費中繼流程：", {
-          code: result.code,
-          status: result.status,
-          requestId: result.requestId
-        });
       } else {
         failCount++;
-        results.push(result);
       }
-      setProgress(i + 1, autoUrls.length);
+      results.push(result);
+      setProgress(i + 1, validUrls.length);
     }
 
     results.forEach((result, index) => addResultItem(resultBox, result, index));
@@ -722,21 +464,17 @@ async function convert() {
     total.textContent = `共收到 ${lines.length} 筆`;
     const good = document.createElement("span");
     good.className = "good";
-    good.textContent = `自動成功 ${successCount} 筆`;
-    const pending = document.createElement("span");
-    pending.textContent = `待手動完成 ${manualCount} 筆`;
+    good.textContent = `轉換成功 ${successCount} 筆`;
     const bad = document.createElement("span");
     bad.className = "bad";
     bad.textContent = `失敗／略過 ${failCount} 筆`;
-    summary.append(total, good, pending, bad);
+    summary.append(total, good, bad);
     resultBox.appendChild(summary);
 
-    if (failCount === 0 && manualCount === 0) {
-      setBackendStatus("🟢 轉換完成，全部成功", "ok");
-    } else if (manualCount > 0) {
-      setBackendStatus("🟡 部分 coupa.ng 自動解析未成功，請使用免費中繼卡片完成");
+    if (failCount === 0) {
+      setBackendStatus("🟢 蝦皮連結轉換完成，全部成功", "ok");
     } else {
-      setBackendStatus("🟡 轉換已完成，部分網址失敗或格式不符");
+      setBackendStatus("🟡 蝦皮轉換已完成，部分網址失敗或格式不符");
     }
   } catch (error) {
     console.error("批量轉換錯誤：", error);
@@ -749,8 +487,7 @@ async function convert() {
   } finally {
     isConverting = false;
     button.disabled = false;
-    button.textContent = platformConfig[currentPlatform].button;
-    document.querySelectorAll(".platform-tab").forEach(tab => tab.disabled = false);
+    button.textContent = shopeeConfig.button;
     setTimeout(() => setProgress(0, 0), 900);
   }
 }
@@ -759,11 +496,14 @@ function clearAll() {
   if (isConverting) return;
   document.getElementById("urlInput").value = "";
   document.getElementById("resultBox").innerHTML =
-    '<div class="placeholder-text">轉換完成的專屬推廣連結會顯示在這裡</div>';
+    '<div class="placeholder-text">轉換完成的專屬蝦皮推廣連結會顯示在這裡</div>';
   setProgress(0, 0);
 }
 
 window.addEventListener("load", () => {
+  document.getElementById("inputLabel").textContent = shopeeConfig.label;
+  document.getElementById("urlInput").placeholder = shopeeConfig.placeholder;
+  document.getElementById("convertBtn").textContent = shopeeConfig.button;
   wakeBackend();
 });
 </script>
